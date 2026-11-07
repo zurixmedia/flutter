@@ -17,10 +17,7 @@ class HabitDatabase extends ChangeNotifier {
   //I N I T I L I Z E - D A T A B A S E
   static Future<void> initDb() async {
     final dir = await getApplicationDocumentsDirectory();
-    isar = await Isar.openSync([
-      HabitSchema,
-      AppSettingsSchema,
-    ], directory: dir.path);
+    isar = Isar.openSync([HabitSchema, AppSettingsSchema], directory: dir.path);
   }
 
   // Save first date of app startup (for heatmap)
@@ -107,6 +104,33 @@ class HabitDatabase extends ChangeNotifier {
   }
 
   // U P D A T E - update habit name
+  Future<void> updateHabitName(int id, String newName) async {
+    // find the specific habit
+    final habit = await isar.habits.get(id);
+
+    // update name
+    if (habit != null) {
+      // update name
+      habit.name = newName;
+      await isar.writeTxn(() async {
+        habit.name = newName;
+        //save updated anme back to db
+        await isar.habits.put(habit);
+      });
+    }
+
+    //re-read from db
+    readHabits();
+  }
 
   // D E L E T E - delete habit
+  Future<void> deleteHabit(int id) async {
+    // delete habit from db
+    await isar.writeTxn(() async {
+      isar.habits.delete(id);
+    });
+
+    //re-read from db
+    readHabits();
+  }
 }
