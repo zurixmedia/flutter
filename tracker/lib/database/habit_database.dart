@@ -72,6 +72,39 @@ class HabitDatabase extends ChangeNotifier {
   }
 
   // U P D A T E - check habit on and off
+  Future<void> updateHabitCompletion(int id, bool isCompleted) async {
+    // find the specific habit
+    final habit = await isar.habits.get(id);
+
+    // update completion status
+    if (habit != null) {
+      await isar.writeTxn(() async {
+        // if habit os completed -> add the current date to the completedDays list
+        if (isCompleted && !habit.completedDays.contains(DateTime.now())) {
+          // today
+          final today = DateTime.now();
+
+          // add the current date if it's not already in the list
+          habit.completedDays.add(DateTime(today.year, today.month, today.day));
+        }
+        // if habit is completed -> remove the current date from the list
+        else {
+          // remove the current date if habbit is marked as not completed
+          habit.completedDays.removeWhere(
+            (date) =>
+                date.year == DateTime.now().year &&
+                date.month == DateTime.now().month &&
+                date.day == DateTime.now().day,
+          );
+        }
+        // save the updated habits back to the db
+        await isar.habits.put(habit);
+      });
+    }
+
+    //re-read from db
+    readHabits();
+  }
 
   // U P D A T E - update habit name
 
