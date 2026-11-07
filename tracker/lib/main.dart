@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
+import 'package:tracker/database/habit_database.dart';
 
 import 'pages/home_page.dart';
 import 'theme/dark_mode.dart';
 import 'theme/light_mode.dart';
 import 'theme/theme_provider.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // initilize db
+  await HabitDatabase.initDb();
+  await HabitDatabase().saveFirstLaunchDate();
+
   runApp(
     ChangeNotifierProvider(
       create: (context) => ThemeProvider(),
