@@ -44,10 +44,32 @@ class HabitDatabase extends ChangeNotifier {
   */
 
   // LIST OF HABITS
+  final List<Habit> currentHabits = [];
 
   // C R E A T E - add a new habit
+  Future<void> addHabit(String habitName) async {
+    // create a new habit
+    final newHabit = Habit()..name = habitName;
+
+    //save to db
+    await isar.writeTxn(() => isar.habits.put(newHabit));
+
+    //re-read from db
+    readHabits();
+  }
 
   // R E A D - read saved habits from db
+  Future<void> readHabits() async {
+    // fetch all habits frm db
+    List<Habit> fetchedHabits = await isar.habits.where().findAll();
+
+    // give to current habits
+    currentHabits.clear();
+    currentHabits.addAll(fetchedHabits);
+
+    // update UI
+    notifyListeners();
+  }
 
   // U P D A T E - check habit on and off
 
