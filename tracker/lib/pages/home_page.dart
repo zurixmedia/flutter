@@ -15,8 +15,18 @@ class _HomePageState extends State<HomePage> {
   void createNewHabit() {
     showDialog(
       context: context,
-      builder: (context) =>
-          AlertDialog(content: TextField(controller: textController)),
+      builder: (context) => AlertDialog(
+        content: TextField(
+          controller: textController,
+          decoration: const InputDecoration(hintText: 'Create a new habit'),
+        ),
+        actions: [
+          //save button
+          Material(),
+
+          // cancel button
+        ],
+      ),
     );
   }
 

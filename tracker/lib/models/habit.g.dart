@@ -13,9 +13,9 @@ extension GetHabitCollection on Isar {
   IsarCollection<Habit> get habits => this.collection();
 }
 
-const HabitSchema = CollectionSchema(
+final HabitSchema = CollectionSchema(
   name: r'Habit',
-  id: 3896650575830519340,
+  id: int.parse('3896650575830519340'),
   properties: {
     r'completedDays': PropertySchema(
       id: 0,
