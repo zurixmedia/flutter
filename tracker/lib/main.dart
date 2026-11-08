@@ -15,8 +15,13 @@ void main() async {
   await HabitDatabase().saveFirstLaunchDate();
 
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => ThemeProvider(),
+    MultiProvider(
+      providers: [
+        /// habit provider
+        ChangeNotifierProvider(create: (_) => HabitDatabase()),
+        // theme provider
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+      ],
       child: const MyApp(),
     ),
   );
